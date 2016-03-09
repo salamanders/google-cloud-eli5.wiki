@@ -92,12 +92,16 @@ Results in external IP that we can start throwing URLs at
 
 # TODO
 
+- [x] Single Compute Engine Instance
+- [x] Custom binary install
+- [x] Setup "dumb" firewall rule to access on 8080 
 - [ ] oAuth2
-- [ ] Named instances instead of ephemeral IP addresses
+- [ ] Improve on single instance ephemeral IP addresses
 - [ ] Managed VMs and Containers
 - [ ] Providing the phantomjs service as an actual API
-- [ ] Load balancing, clusters, networks, sub-networks, HTTPS
-- [ ] Task queues
+- [ ] Load balancing, clusters, networks, sub-networks
+- [ ] Securing (HTTPS, require auth, etc)
+- [ ] Task queues or however we scale the load
 - [ ] Deployment manager, maven, app.yaml vs Dockerfile vs. pom.xml
 - [ ] Mobile
 
