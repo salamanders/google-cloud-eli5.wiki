@@ -8,6 +8,8 @@ Instead, let's build a 'hard but not impossible' service from the ground up, wit
 
 **Goal: Monitor the visual location of Google Ads on a set of web pages** (but do it in a user friendly way!)
 
+> **Why this goal?**  Because it could just as easily be "transcode video clips to vp9" or any other "I need a custom binary that does some processing on stuff, that doesn't fit inside Google App Engine, and now it is time to build a real app."
+
 | We want | Which implies we need |
 | --- | --- |
 | Spreadsheets instead of a custom UI | oAuth access to read/write sheets |
