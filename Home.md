@@ -51,7 +51,7 @@ Why would you NOT use version control, are you insane?  Fortunately each Google 
     git remote add google https://source.developers.google.com/p/scrappy/
     git push --all google
 
-Fantastic!  We have a nice blank slate.  Don't forget to commit and push when it is working.
+Fantastic!  We have a nice blank slate.  Don't forget to commit and push when it is working.  You should also add a nice [.gitignore](https://www.gitignore.io/api/intellij%2Ceclipse%2Cnetbeans%2Cappengine%2Csublimetext%2Cjava%2Cpython) to the folder to keep the junk out.
 
 # My First Compute Engine Instance
 
