@@ -65,13 +65,13 @@ Compute Engine > VM Instances > Create an Instance
     Firewall: ???
     Advanced > Availability policy > Preemptibility = Off // but more on this later
 
-Then install some interesting software, I'm going with the phantomjs headless browser.  SSH into your instance (from the cloud console or the command line) and run everything from [install.sh](/benhill-google/google-cloud-eli5/blob/master/vm/install.sh)
+Then install some interesting software, I'm going with the phantomjs headless browser.  SSH into your instance (from the cloud console or the command line) and run everything from [install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh)
 
 And open up the instance to HTTP traffic.
 
     gcloud compute firewall-rules create dev-http --allow tcp:8080,udp:8080 --description="Connect to phantomjs internal server"
 
-Then copy over the [phantom_server.js](/benhill-google/google-cloud-eli5/blob/master/vm/phantom_server.js) file to your instance.  I used SSH and cat, but this is where a Dockerfile would really shine.  Run the server and don't log out
+Then copy over the [phantom_server.js](/benmhill/google-cloud-eli5/blob/master/vm/phantom_server.js) file to your instance.  I used SSH and cat, but this is where a Dockerfile would really shine.  Run the server and don't log out
 
     phantomjs phantom_server.js 
 
