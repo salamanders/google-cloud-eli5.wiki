@@ -15,16 +15,17 @@ Instead, let's build a 'hard but not impossible' service from the ground up, wit
 
 No problem!  That means we need at the minimum
 
-1 User registers a spreadsheet of URLs
-2 Scheduler sends those URLs to a page renderer
-3 renderer gathers stats and a screenshot
-4 store stats back to spreadsheet
-5 store screenshot somewhere, and save a link to it in the spreadsheet
+1. User registers a spreadsheet of URLs
+1. Scheduler sends those URLs to a page renderer
+1. renderer gathers stats and a screenshot
+1. store stats back to spreadsheet
+1. store screenshot somewhere, and save a link to it in the spreadsheet
 
 Use the [Cloud Console](https://console.cloud.google.com/) to make a new project "scrappy" 
 _use your own name, this one is mine!_
 
 Start with an empty folder "scrappy"
+
     mkdir scrappy
 
 and start writing down important info in a scrappy/README.md using your favorite editor. (Sublime? Eclipse? Android Studio?  IntelliJ?  Take that fight elsewhere)
@@ -33,6 +34,7 @@ and start writing down important info in a scrappy/README.md using your favorite
     Project number: 22482469032
 
 Install the [gcloud command line tool](https://cloud.google.com/sdk/#Quick_Start) and make sure it is running the latest version (and re-run this every week or so)
+
     gcloud components update
 
 Why would you NOT use version control, are you insane?  Fortunately each Google Cloud project gives us a private repository for free.
@@ -72,11 +74,13 @@ And open up the instance to HTTP traffic.
 
     gcloud compute firewall-rules create dev-http --allow tcp:8080,udp:8080 --description="Connect to phantomjs server"
 
-Results in external IP: 104.197.31.153:8080
-http:://104.197.31.153:8080?url=http://espn.com
+Results in external IP that we can start throwing URLs at
+
+    http:://104.197.31.153:8080?url=http://espn.com
 
 
 TODO
+
 - [ ] oAuth2
 - [ ] Named instances instead of ephemeral IP addresses
 - [ ] Managed VMs and Containers
