@@ -27,11 +27,13 @@ No problem!  That means we need at the minimum
 Use the [Cloud Console](https://console.cloud.google.com/) to make a new project "scrappy" 
 _use your own name, this one is mine!_
 
+# Project Setup
+
 Start with an empty folder "scrappy"
 
     mkdir scrappy
 
-and start writing down important info in a scrappy/README.md using your favorite editor. (Sublime? Eclipse? Android Studio?  IntelliJ?  Take that fight elsewhere)
+and start writing down important info in a scrappy/README.md using your favorite editor. (Sublime? Eclipse? Android Studio?  IntelliJ?  Take that fight outside)
 
     Project ID: scrappy
     Project number: 22482469032
@@ -51,13 +53,19 @@ Why would you NOT use version control, are you insane?  Fortunately each Google 
 
 Fantastic!  We have a nice blank slate.  Don't forget to commit and push when it is working.
 
-# Compute Engine
-Created 
-instance-1
-install.sh
+# My First Compute Engine Instance
+
+Compute Engine > VM Instances > Create an Instance
+
+    Name: instance-1
+    Zone: us-central1-f // I'm making this up, but hey, latest chip type is better, right?
+    Machine type: micro // because I'm cheap AND want to see if it fits!
+    Boot disk: Debian GNU/Linux 8.3 (jessie) // the latest Debian.  Why Debian?
+    Service Account: ???
+    Firewall: ???
+    Advanced > Availability policy > Preemptibility = Off // but more on this later
 
 Then install some interesting software, I'm going with the phantomjs headless browser.  SSH into your instance (from the cloud console or the command line) and run
-
 
     sudo apt-get update && sudo apt-get dist-upgrade -y
     sudo apt-get install -y bzip2 git libfontconfig1
