@@ -33,7 +33,7 @@ Start with an empty folder "scrappy"
 
 and start writing down important info in a scrappy/README.md using your favorite editor. (Sublime? Eclipse? Android Studio?  IntelliJ?  Take that fight elsewhere)
 
-    Project ID: google.com:scrappy
+    Project ID: scrappy
     Project number: 22482469032
 
 Install the [gcloud command line tool](https://cloud.google.com/sdk/#Quick_Start) and make sure it is running the latest version (and re-run this every week or so)
@@ -79,7 +79,7 @@ And open up the instance to HTTP traffic.
 
 Results in external IP that we can start throwing URLs at
 
-    http:://104.197.31.153:8080?url=http://espn.com
+    http:://(The ephemeral IP address listed along with your instance-1 in the cloud console):8080?url=http://espn.com
 
 
 TODO
