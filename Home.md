@@ -79,6 +79,18 @@ All results in external IP that we can start throwing URLs at
 
     http:://(The ephemeral IP address listed along with your instance-1 in the cloud console):8080?url=http://espn.com
 
+... which is a solid start. _However, 2005 called, it wants its web hosting back._
+
+# Managed Virtual Machines and Containers
+
+Everything we did on the server to update the OS, install packages, and install/run our own binaries, is what Containers were born to do.  We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
+
+## Using your own Dockerfile
+
+### Test Dockerfile locally
+
+### Deploy a Dockerfile to Google Cloud
+
 
 # TODO
 
