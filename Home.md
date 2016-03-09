@@ -98,7 +98,7 @@ Results in external IP that we can start throwing URLs at
 - [ ] Providing the phantomjs service as an actual API
 - [ ] Load balancing, clusters, networks, sub-networks, HTTPS
 - [ ] Task queues
-- [ ] Deployment manager
+- [ ] Deployment manager, maven, app.yaml vs Dockerfile vs. pom.xml
 - [ ] Mobile
 
 # Not part of this project
