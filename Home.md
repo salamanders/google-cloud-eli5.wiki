@@ -13,7 +13,7 @@ Instead, let's build a 'hard but not impossible' service from the ground up, wit
 | We want | Which implies we need |
 | --- | --- |
 | Spreadsheets instead of a custom UI | oAuth access to read/write sheets |
-| rendering the web pages | phantomjs run as a custom binary somewhere |
+| rendering the web pages | [phantomjs](https://github.com/ariya/phantomjs) run as a custom binary somewhere |
 | doing it the "right" way | ??? |
 
 No problem!  That means we need at the minimum
