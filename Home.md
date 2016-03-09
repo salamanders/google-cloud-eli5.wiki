@@ -96,7 +96,7 @@ Results in external IP that we can start throwing URLs at
 # Not part of this project
 
 - Data storage in 
--- Bigtable (>1tb)
--- Datastore (general noSQL)
--- Cloud SQL (relational DB)
+ - Bigtable (>1tb)
+ - Datastore (general noSQL)
+ - Cloud SQL (relational DB)
 - Anything for big data processing (BigQuery, Pub/Sub, Dataproc, Dataflow, etc)
