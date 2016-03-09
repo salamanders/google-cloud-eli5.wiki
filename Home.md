@@ -82,7 +82,7 @@ Results in external IP that we can start throwing URLs at
     http:://(The ephemeral IP address listed along with your instance-1 in the cloud console):8080?url=http://espn.com
 
 
-TODO
+# TODO
 
 - [ ] oAuth2
 - [ ] Named instances instead of ephemeral IP addresses
@@ -92,5 +92,11 @@ TODO
 - [ ] Task queues
 - [ ] Deployment manager
 - [ ] Mobile
-- [ ] Anything for big data? 
 
+# Not part of this project
+
+- Data storage in 
+-- Bigtable (>1tb)
+-- Datastore (general noSQL)
+-- Cloud SQL (relational DB)
+- Anything for big data processing (BigQuery, Pub/Sub, Dataproc, Dataflow, etc)
