@@ -24,10 +24,10 @@ No problem!  That means we need at the minimum
 1. system store stats back to spreadsheet
 1. system store screenshot somewhere, and save a link to it in the spreadsheet
 
+# Project Setup
+
 Use the [Cloud Console](https://console.cloud.google.com/) to make a new project "scrappy" 
 _use your own name, this one is mine!_
-
-# Project Setup
 
 Start with an empty folder "scrappy"
 
@@ -42,7 +42,7 @@ Install the [gcloud command line tool](https://cloud.google.com/sdk/#Quick_Start
 
     gcloud components update
 
-Why would you NOT use version control, are you insane?  Fortunately each Google Cloud project gives us a private repository for free.
+Why would you NOT use version control, are you insane?  Fortunately each Google Cloud project gives us a private repository for free if you don't want to use github.
 
     cd scrappy
     gcloud init 
@@ -51,41 +51,31 @@ Why would you NOT use version control, are you insane?  Fortunately each Google 
     git remote add google https://source.developers.google.com/p/scrappy/
     git push --all google
 
-Fantastic!  We have a nice blank slate.  Don't forget to commit and push when it is working.  You should also add a nice [.gitignore](https://www.gitignore.io/api/osx%2Cwindows%2Clinux%2Csublimetext%2Cintellij%2Ceclipse%2Cnetbeans%2Cappengine%2Csublimetext%2Cjava%2Cpython) to the folder to keep the junk out.
+Fantastic!  We have a blank slate.  Don't forget to commit and push whenever it is working.  You should also add a nice [.gitignore](https://www.gitignore.io/api/osx%2Cwindows%2Clinux%2Csublimetext%2Cintellij%2Ceclipse%2Cnetbeans%2Cappengine%2Csublimetext%2Cjava%2Cpython) to the root folder to keep the junk out.
 
 # My First Compute Engine Instance
 
 Compute Engine > VM Instances > Create an Instance
 
     Name: instance-1
-    Zone: us-central1-f // I'm making this up, but hey, latest chip type is better, right?
+    Zone: us-central1-f // totally guessing that latest chip type is best chip
     Machine type: micro // because I'm cheap AND want to see if it fits!
-    Boot disk: Debian GNU/Linux 8.3 (jessie) // the latest Debian.  Why Debian?
+    Boot disk: Debian GNU/Linux 8.3 (jessie) // the latest Debian.  Not sure why no Alpine or more minimal types, but sure, let's go with this.
     Service Account: ???
     Firewall: ???
     Advanced > Availability policy > Preemptibility = Off // but more on this later
 
-Then install some interesting software, I'm going with the phantomjs headless browser.  SSH into your instance (from the cloud console or the command line) and run
-
-    sudo apt-get update && sudo apt-get dist-upgrade -y
-    sudo apt-get install -y bzip2 git libfontconfig1
-    PHANTOMJS_VERSION=2.1.1-linux-x86_64
-    sudo mkdir -p /srv/var && \
-      wget -q -O /tmp/phantomjs-$PHANTOMJS_VERSION.tar.bz2 https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-$PHANTOMJS_VERSION.tar.bz2 && \
-      tar -xjf /tmp/phantomjs-$PHANTOMJS_VERSION.tar.bz2 -C /tmp && \
-      rm -f /tmp/phantomjs-$PHANTOMJS_VERSION.tar.bz2 && \
-      sudo mv /tmp/phantomjs-$PHANTOMJS_VERSION/ /srv/var/phantomjs && \
-      sudo ln -s /srv/var/phantomjs/bin/phantomjs /usr/bin/phantomjs
-    sudo git clone https://github.com/n1k0/casperjs.git /srv/var/casperjs && \
-      sudo ln -s /srv/var/casperjs/bin/casperjs /usr/bin/casperjs
-    sudo apt-get clean -y && sudo apt-get autoclean -y && sudo apt-get autoremove -y && \
-      sudo rm -rf /usr/share/locale/* && sudo rm -rf /var/cache/debconf/*-old && sudo rm -rf /var/lib/apt/lists/* && sudo rm -rf /usr/share/doc/* 
+Then install some interesting software, I'm going with the phantomjs headless browser.  SSH into your instance (from the cloud console or the command line) and run everything from [install.sh](/benhill-google/google-cloud-eli5/blob/master/vm/install.sh)
 
 And open up the instance to HTTP traffic.
 
-    gcloud compute firewall-rules create dev-http --allow tcp:8080,udp:8080 --description="Connect to phantomjs server"
+    gcloud compute firewall-rules create dev-http --allow tcp:8080,udp:8080 --description="Connect to phantomjs internal server"
 
-Results in external IP that we can start throwing URLs at
+Then copy over the [phantom_server.js](/benhill-google/google-cloud-eli5/blob/master/vm/phantom_server.js) file to your instance.  I used SSH and cat, but this is where a Dockerfile would really shine.  Run the server and don't log out
+
+    phantomjs phantom_server.js 
+
+All results in external IP that we can start throwing URLs at
 
     http:://(The ephemeral IP address listed along with your instance-1 in the cloud console):8080?url=http://espn.com
 
