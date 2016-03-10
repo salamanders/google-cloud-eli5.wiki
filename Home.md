@@ -2,13 +2,15 @@
 
 Who this project is for: If you have tried running small apps on Google App Engine, and would like to graduate to running a "real" app using the rest of the Cloud Infrastructure.
 
-I'd like to use the cloud - it scales, can run almost any stack, and I like standing on the shoulders of giants.  But... the jump between "dabbling with a servlet running on App Engine" and "building something real" is a huge leap.  Navigating the many options which were built by many different teams requires an immense amount of cloud knowledge - knowledge that the teams building the tools and writing the docs often have to assume everyone already has.
+I'd like to use the cloud - it scales, can run almost any stack, and I like standing on the shoulders of giants. But... the jump between "dabbling with a servlet running on App Engine" and "building something real" is a huge leap. Navigating the many options which were built by many different teams requires an immense amount of cloud knowledge - knowledge that the teams building the tools and writing the docs often _have_ to assume everyone already has, or it would take forever to re-explain each time.
 
-Instead, let's build a 'hard but not impossible' service from the ground up, with each step using more and more of what the Google Cloud provides.  
+For a beginner like me, here is what I went through to build a 'hard but not impossible' service from the ground up, with each step using more and more of what the Google Cloud provides.
 
-**Goal: Monitor the visual location of Google Ads on a set of web pages** (but do it in a user friendly way!)
+**Goal: Monitor the visual location of Google Ads on a set of web pages**
+(but do it in a user friendly way!)
 
-> **Why this particular goal?**  Because it could just as easily be "transcode video clips to vp9" or any other "I need a custom binary that does some processing on stuff, that doesn't fit inside Google App Engine, and now it is time to build a real app."
+> **Why this particular goal?** Because it could just as easily be "transcode video clips to vp9" or any other "I need a custom binary that does some processing on stuff, that doesn't fit inside Google App Engine, and now it is time to build a real app."
+
 
 | We want | Which implies we need |
 | --- | --- |
@@ -24,7 +26,11 @@ No problem!  That means we need at the minimum
 1. system store stats back to spreadsheet
 1. system store screenshot somewhere, and save a link to it in the spreadsheet
 
+
+
 # Project Setup
+
+> Level the playing field.  If you have never dabbled in App Engine, go try it.  [Eclipse Mars.2](https://eclipse.org/downloads/) + [Google Eclipse Plugin 4.4](https://developers.google.com/eclipse/docs/getting_started) is a decent way to start, you can get a Servlet running on appspot.com in ~4 minutes.  Or, a [Python app in ~5 minutes](https://cloud.google.com/appengine/docs/python/).
 
 Use the [Cloud Console](https://console.cloud.google.com/) to make a new project "scrappy" 
 _use your own name, this one is mine!_
@@ -40,16 +46,20 @@ and start writing down important info in a scrappy/README.md using your favorite
 
 Install the [gcloud command line tool](https://cloud.google.com/sdk/#Quick_Start) and make sure it is running the latest version (and re-run this every week or so)
 
-    gcloud components update
+```bash
+gcloud components update
+```
 
 Why would you NOT use version control, are you insane?  Fortunately each Google Cloud project gives us a private repository for free if you don't want to use github.
 
-    cd scrappy
-    gcloud init 
-    gcloud auth login
-    git config credential.helper gcloud.sh
-    git remote add google https://source.developers.google.com/p/scrappy/
-    git push --all google
+```bash
+cd scrappy
+gcloud init 
+gcloud auth login
+git config credential.helper gcloud.sh
+git remote add google https://source.developers.google.com/p/scrappy/
+git push --all google
+```
 
 Fantastic!  We have a blank slate.  Don't forget to commit and push whenever it is working.  _I'm too lazy to remember git commands so I create an Eclipse project in that folder and use Eclipse's git integration. You should also add a nice [.gitignore](https://www.gitignore.io/api/osx%2Cwindows%2Clinux%2Csublimetext%2Cintellij%2Ceclipse%2Cnetbeans%2Cappengine%2Csublimetext%2Cjava%2Cpython) to the root folder to keep the junk out._
 
@@ -69,11 +79,15 @@ Then install some interesting software, I'm going with the phantomjs headless br
 
 And open up the instance to HTTP traffic.
 
-    gcloud compute firewall-rules create dev-http --allow tcp:8080,udp:8080 --description="Connect to phantomjs internal server"
+```bash
+gcloud compute firewall-rules create dev-http --allow tcp:8080,udp:8080 --description="Connect to phantomjs internal server"
+```
 
 Then copy over the [phantom_server.js](/benmhill/google-cloud-eli5/blob/master/vm/phantom_server.js) file to your instance.  I used SSH and cat, but this is where a Dockerfile would really shine.  Run the server and don't log out
 
-    phantomjs phantom_server.js 
+```bash
+phantomjs phantom_server.js 
+```
 
 All results in external IP that we can start throwing URLs at
 
@@ -88,9 +102,18 @@ Everything we did on the server to update the OS, install packages, and install/
 We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
 
 
-## Using your own Dockerfile
+## Test Dockerfile locally
 
-### Test Dockerfile locally
+Take a look at the [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
+Run (on OSX) Applications/Docker/Docker Quickstart Terminal.app
+
+```bash
+cd scrappy/vm
+docker build -t benmhill/scrappy .
+docker images
+```
+
+And if you mess something up, get rid of bad images using `docker rmi [the image id]`
 
 ### Deploy a Dockerfile to Google Cloud
 
@@ -100,6 +123,7 @@ We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/
 - [x] Single Compute Engine Instance
 - [x] Custom binary install
 - [x] Setup "dumb" firewall rule to access on 8080 
+- [ ] 80, not 8080
 - [ ] oAuth2
 - [ ] Improve on single instance ephemeral IP addresses
 - [ ] Managed VMs and Containers
@@ -112,8 +136,5 @@ We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/
 
 # Not part of this project
 
-- Data storage in 
- - Bigtable (>1tb)
- - Datastore (general noSQL)
- - Cloud SQL (relational DB)
+- Data storage in Bigtable (>1tb), Datastore (general noSQL),  Cloud SQL (relational DB)
 - Anything for big data processing (BigQuery, Pub/Sub, Dataproc, Dataflow, etc)
