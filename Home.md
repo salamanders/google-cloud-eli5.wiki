@@ -115,7 +115,12 @@ docker build -t benmhill/scrappy .
 docker images
 ```
 
-And if you mess something up, get rid of bad images using `docker rmi [the image id]`
+And if you mess something up, get rid of bad images using `docker rmi [the image id]` and run the following to restart the environment and refresh environment settings.  _feels like voodoo to me, why would I need to do this?_
+
+```bash
+docker-machine restart default
+eval $(docker-machine env default)
+```
 
 ### Deploy a Dockerfile to Google Cloud
 
