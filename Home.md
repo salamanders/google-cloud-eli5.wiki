@@ -4,6 +4,8 @@ Who this project is for: If you have tried running small apps on Google App Engi
 
 I'd like to use the cloud - it scales, can run almost any stack, and I like standing on the shoulders of giants. But... the jump between "dabbling with a servlet running on App Engine" and "building something real" is a huge leap. Navigating the many options which were built by many different teams requires an immense amount of cloud knowledge - knowledge that the teams building the tools and writing the docs often _have_ to assume everyone already has, or it would take forever to re-explain each time.
 
+![I have no idea dog](https://raw.githubusercontent.com/benmhill/google-cloud-eli5/master/wiki/no_idea_google_cloud.png)
+
 For a beginner like me, here is what I went through to build a 'hard but not impossible' service from the ground up, with each step using more and more of what the Google Cloud provides.
 
 **Goal: Monitor the visual location of Google Ads on a set of web pages**
