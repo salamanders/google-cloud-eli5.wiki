@@ -111,11 +111,11 @@ Run (on OSX) Applications/Docker/Docker Quickstart Terminal
 
 ```bash
 cd scrappy/vm
-docker build -t benmhill/scrappy .
+docker build --force-rm -t benmhill/scrappy .
 docker images
 ```
 
-And if you mess something up, get rid of bad images using `docker rmi [the image id]` and run the following to restart the environment and refresh environment settings.  _feels like voodoo to me, why would I need to do this?_
+And if you mess something up, get rid of bad images using `docker rmi [the image id]` and run the following to restart the environment and refresh environment settings.  Like if you got `unable to ping registry endpoint https://gcr.io/v0/`  _feels like voodoo to me, why would I need to do this?_
 
 ```bash
 docker-machine restart default
