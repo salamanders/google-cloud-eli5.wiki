@@ -29,7 +29,6 @@ No problem!  That means we need at the minimum
 1. system store screenshot somewhere, and save a link to it in the spreadsheet
 
 
-
 # Project Setup
 
 > Level the playing field.  If you have never dabbled in App Engine, go try it.  [Eclipse Mars.2](https://eclipse.org/downloads/) + [Google Eclipse Plugin 4.4](https://developers.google.com/eclipse/docs/getting_started) is a decent way to start, you can get a Servlet running on appspot.com in ~4 minutes.  Or, a [Python app in ~5 minutes](https://cloud.google.com/appengine/docs/python/).
@@ -104,10 +103,10 @@ Everything we did on the server to update the OS, install packages, and install/
 We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
 
 
-## Test Dockerfile locally
+## Build Dockerfile locally
 
 Take a look at the [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
-Run (on OSX) Applications/Docker/Docker Quickstart Terminal.app
+Run (on OSX) Applications/Docker/Docker Quickstart Terminal
 
 ```bash
 cd scrappy/vm
@@ -117,8 +116,19 @@ docker images
 
 And if you mess something up, get rid of bad images using `docker rmi [the image id]`
 
-### Deploy a Dockerfile to Google Cloud
+## Run a Docker container locally
 
+I need to open up the ports so the container acts like a server.  TODO(benhill)
+
+## Deploy a Dockerfile to Google Cloud
+
+Luckily deploying a container to a Google Cloud project that already has App Engine servlets running on port 80 clobbers it.
+
+```bash
+gcloud config set app/use_cloud_build true
+gcloud preview app deploy --stop-previous-version
+TODO(benhill)
+```
 
 # TODO
 
