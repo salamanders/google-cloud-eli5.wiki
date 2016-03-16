@@ -115,17 +115,23 @@ docker build --force-rm -t benmhill/scrappy .
 docker images
 ```
 
-And if you mess something up, like if you got `unable to ping registry endpoint https://gcr.io/v0/` you can start wiping images and containers.  _feels like voodoo to me, why would I need to do this?_
+
+IF you mess something up, like if you got `unable to ping registry endpoint https://gcr.io/v0/` you can start wiping images and containers.  And if you want to see what has which IP, try things like
 
 ```bash
+docker ps # gets the container_name
+docker inspect [container_name] | grep IPAddress
+docker stop [container_id]
 docker rm `docker ps --no-trunc -aq` # removes ALL containers, be careful.
 docker images # lists images
-docker rmi [the image IDs] # removes the image, but will kindly block you from removing something others depend on.
+docker rmi [the image IDs] # removes the image, but will nicely block you from removing something others depend on.
 docker-machine restart default
 eval $(docker-machine env default)
 ```
 
 ## Run a Docker container locally
+
+We built a docker image, let's run it.  `docker run -i -p 8080:8080 -rm -t benmhill/scrappy:latest /bin/bash` to (instead of running the CMD at the end) get inside, poke around, and make sure everything can be run. This is also nice for debugging your apt-get commands.  Great, you can run things manually.  Launch it 'for real' with `docker run -i -p 8080:8080 -rm -t benmhill/scrappy:latest`
 
 I need to open up the ports so the container acts like a server.  TODO(benhill)
 
