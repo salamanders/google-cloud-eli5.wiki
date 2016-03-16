@@ -115,9 +115,12 @@ docker build --force-rm -t benmhill/scrappy .
 docker images
 ```
 
-And if you mess something up, get rid of bad images using `docker rmi [the image id]` and run the following to restart the environment and refresh environment settings.  Like if you got `unable to ping registry endpoint https://gcr.io/v0/`  _feels like voodoo to me, why would I need to do this?_
+And if you mess something up, like if you got `unable to ping registry endpoint https://gcr.io/v0/` you can start wiping images and containers.  _feels like voodoo to me, why would I need to do this?_
 
 ```bash
+docker rm `docker ps --no-trunc -aq` # removes ALL containers, be careful.
+docker images # lists images
+docker rmi [the image IDs] # removes the image, but will kindly block you from removing something others depend on.
 docker-machine restart default
 eval $(docker-machine env default)
 ```
