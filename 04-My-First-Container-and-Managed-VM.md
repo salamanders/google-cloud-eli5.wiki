@@ -96,11 +96,12 @@ docker-machine create --driver google \
  --google-project google.com:scrappy2 \
  --google-zone us-central1-f \
  --google-machine-type f1-micro \
- --google-machine-image "https://www.googleapis.com/compute/v1/projects/cloud-image-release/global/images/gci-beta-49-7834-60-0" \
+ --google-preemptible
  inst-dm-beta60
-# --google-preemptible
-TODO(benhill)
+# 
+TODO(benhill): Making this actually work with ports, etc.
 ```
 
-> Luckily deploying a container to a Google Cloud project that already has App Engine servlets running on port 80 clobbers it.
+`--google-preemptible` is great for experimenting, it will self-destruct in 24 hours.
 
+> Luckily deploying a container to a Google Cloud project that already has App Engine servlets running on port 80 clobbers it.
