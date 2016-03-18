@@ -72,13 +72,11 @@ eval $(docker-machine env default)
 
 ## Run a Docker container locally
 
-We built a docker image, let's run it.  `docker run -i -p 8080:8080 -rm -t benmhill/scrappy:latest /bin/bash` to (instead of running the CMD at the end) get inside, poke around, and make sure everything can be run. This is also nice for debugging your apt-get commands.  Great, you can run things manually.  Launch it 'for real' with `docker run -i -p 8080:8080 -rm -t benmhill/scrappy:latest`
-
-I need to open up the ports so the container acts like a server.  TODO(benhill)
+We built a docker image, let's run it.  `docker run -i -p 8080:8080 -rm -t benmhill/scrappy:latest /bin/bash` to (instead of running the CMD at the end) get inside, poke around, and make sure everything can be run. This is also nice for debugging your apt-get commands.  Great, you can run things manually.  Launch it 'for real' using the command you specified inside of the Dockerfile by snipping off the /bin/bash at the end: `docker run -i -p 8080:8080 -rm -t benmhill/scrappy:latest`
 
 ## Deploy a Dockerfile to Google Cloud
 
-The "right" way is to follow the http://kubernetes.io/docs/hellonode/ directions.  Before you click, that will take you through 
+The "right" way is to follow the http://kubernetes.io/docs/hellonode/ directions.  Wait!  Before you click, you will need to
 
 * Know what Kubernetes is
 * Know what a POD is
@@ -86,7 +84,7 @@ The "right" way is to follow the http://kubernetes.io/docs/hellonode/ directions
 * a GKE cluster running the last version of Kubernetes
 * know how to use the kubectl command
 
-yikes.  Is there an easier way?
+yikes.  Is there an easier way?  If you know one, I'd love some help here.
 
 ```bash
 gcloud config set app/use_cloud_build true
