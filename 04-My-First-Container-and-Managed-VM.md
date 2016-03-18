@@ -10,8 +10,8 @@ Purchasable unit | N | Y
 Simple to spin up for experiments | Y | Y
 Isolated "enough" to be secure between multiple | N | Y
 Install of packages is OS-specific like apt-get | Y | Y
-Runs locally during dev on | Docker process on your desktop | N/A
-Runs globally for prod on |  [container-optimized Google Cloud Instance](https://cloud.google.com/compute/docs/containers/container_vms) | Whatever magic Google uses to run their cloud
+Runs locally during dev on | Docker Container(s) on your desktop | N/A - maybe more local docker?
+Runs globally for prod on |  [container-optimized Google Cloud Instance](https://cloud.google.com/compute/docs/containers/container_vms) or any other cloud | Whatever magic Google uses to run their cloud
 CPU / Memory constraints set by | machine type [custom](https://cloud.google.com/custom-machine-types/) | [run command](https://docs.docker.com/engine/reference/commandline/run/) flags
 Booted from / Based On | OS Disk Image (which you [picked](https://cloud.google.com/compute/docs/operating-systems/#os-compute-support) ) | Docker Image (which something compiled)
 You configure it with | app.yaml + Startup script | Dockerfile w/ commands
