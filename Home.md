@@ -142,6 +142,16 @@ Luckily deploying a container to a Google Cloud project that already has App Eng
 ```bash
 gcloud config set app/use_cloud_build true
 gcloud preview app deploy --stop-previous-version
+
+# or maybe
+
+docker-machine create --driver google \
+ --google-project google.com:scrappy2 \
+ --google-zone us-central1-f \
+ --google-machine-type f1-micro \
+ --google-machine-image "https://www.googleapis.com/compute/v1/projects/cloud-image-release/global/images/gci-beta-49-7834-60-0" \
+ inst-dm-beta60
+# --google-preemptible
 TODO(benhill)
 ```
 
