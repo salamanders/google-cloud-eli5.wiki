@@ -12,8 +12,8 @@ Isolated "enough" to be secure between multiple | N | Y
 Install of packages is OS-specific like apt-get | Y | Y
 Runs locally during dev on | Docker Container(s) on your desktop | N/A - maybe more local docker?
 Runs globally for prod on |  [container-optimized Google Cloud Instance](https://cloud.google.com/compute/docs/containers/container_vms) or any other cloud | Whatever magic Google uses to run their cloud
-CPU / Memory constraints set by | machine type [custom](https://cloud.google.com/custom-machine-types/) | [run command](https://docs.docker.com/engine/reference/commandline/run/) flags
-Booted from / Based On | OS Disk Image (which you [picked](https://cloud.google.com/compute/docs/operating-systems/#os-compute-support) ) | Docker Image (which something compiled)
+CPU / Memory constraints set by | [run command](https://docs.docker.com/engine/reference/commandline/run/) flags | machine type [custom](https://cloud.google.com/custom-machine-types/)
+Booted from / Based On | Any [OS Disk Image](https://cloud.google.com/compute/docs/operating-systems/#os-compute-support) | Docker Image (which something compiled)
 You configure it with | Dockerfile w/ commands | app.yaml + Startup script
 Talks to the outside world using | EXPOSE and -p port:port | firewall config to instance tags
 
