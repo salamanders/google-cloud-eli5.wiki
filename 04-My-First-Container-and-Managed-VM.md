@@ -10,10 +10,10 @@ Purchasable unit | N | Y
 Simple to spin up for experiments | Y | Y
 Isolated "enough" to be secure between multiple | N | Y
 Install of packages is OS-specific like apt-get | Y | Y
-Runs on | Docker process on your desktop or the Cloud Instance | Google "magic" process on the Cloud
-You configure it with | app.yaml + Startup script | Dockerfile w/ commands
+Runs on | Docker process on your desktop or a [container-optimized Google Cloud Instance](https://cloud.google.com/compute/docs/containers/container_vms) | Whatever magic Google uses to run their cloud
 CPU / Memory constraints via | machine type [custom](https://cloud.google.com/custom-machine-types/) | run command flags
-Based on | OS Disk Image | Docker Image
+Booted from / Based On | OS Disk Image (which you [picked](https://cloud.google.com/compute/docs/operating-systems/#os-compute-support) ) | Docker Image (which something compiled)
+You configure it with | app.yaml + Startup script | Dockerfile w/ commands
 Talks to the outside world using | EXPOSE and -p port:port | firewall config to instance tags
 
 ... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"? **I don't know!**  If you do, please tell me.
