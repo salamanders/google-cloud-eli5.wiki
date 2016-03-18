@@ -78,7 +78,15 @@ I need to open up the ports so the container acts like a server.  TODO(benhill)
 
 ## Deploy a Dockerfile to Google Cloud
 
-Luckily deploying a container to a Google Cloud project that already has App Engine servlets running on port 80 clobbers it.
+The "right" way is to follow the http://kubernetes.io/docs/hellonode/ directions.  Before you click, that will take you through 
+
+* Know what Kubernetes is
+* Know what a POD is
+* have DOCKER_HOST properly setup
+* a GKE cluster running the last version of Kubernetes
+* know how to use the kubectl command
+
+yikes.  Is there an easier way?
 
 ```bash
 gcloud config set app/use_cloud_build true
@@ -95,3 +103,6 @@ docker-machine create --driver google \
 # --google-preemptible
 TODO(benhill)
 ```
+
+> Luckily deploying a container to a Google Cloud project that already has App Engine servlets running on port 80 clobbers it.
+
