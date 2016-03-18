@@ -1,5 +1,24 @@
-Everything we did on the server to update the OS, install packages, and install/run our own binaries, is what Containers were born to do.  The dockerfile is the way of defining your container; you can think of it as the runtime environment _on_ the VM, where your app will be running. each MVM is a real VM you can ssh to, and on that VM is a docker instance running a sub-environment which is determined by your dockerfile. The dockerfile is essentially the setup script for your mini-VM running on the actual VM.
+Everything we did on the server to update the OS, install packages, and install/run our own binaries, is what Containers were born to do.  The dockerfile is the way of defining your container; you can think of it as the runtime environment _on_ the VM, where your app will be running.  Each MVM is a real VM you can ssh to, and on that VM is a docker instance running a sub-environment which is determined by your dockerfile. The dockerfile is essentially the setup script for your mini-VM running on the actual VM.
 
+# What is the difference between a Docker Container and a Google Compute Instance?
+
+Feature | Docker Container | Google Cloud Instance
+--- |:---:|:---:
+Virtual | Y | Y 
+Runs on | Docker process on your desktop or the Cloud Instance | Google "magic" process on the Cloud
+Very fast startup time | Y | N
+Purchasable unit | N | Y
+Simple to spin up for experiments | Y | Y
+You configure it with | app.yaml + Startup script | Dockerfile w/ commands
+CPU / Memory constraints via | machine type (can now be custom!) | run command flags
+Based on | OS Disk Image | Docker Image
+Isolated "enough" to be secure between multiple | N | Y
+Talks to the outside world using | EXPOSE and -p port:port | firewall config to instance tags
+Install of packages is OS-specific like apt-get | Y | Y
+
+... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"? **I don't know!**  If you do, please tell me.
+
+# Make a Docker Container
 We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
 
 
