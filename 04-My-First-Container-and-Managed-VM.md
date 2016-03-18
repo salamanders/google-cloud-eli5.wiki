@@ -5,16 +5,16 @@ Everything we did on the server to update the OS, install packages, and install/
 Feature | Docker Container | Google Cloud Instance
 --- |:---:|:---:
 Virtual | Y | Y 
-Runs on | Docker process on your desktop or the Cloud Instance | Google "magic" process on the Cloud
 Very fast startup time | Y | N
 Purchasable unit | N | Y
 Simple to spin up for experiments | Y | Y
-You configure it with | app.yaml + Startup script | Dockerfile w/ commands
-CPU / Memory constraints via | machine type (can now be custom!) | run command flags
-Based on | OS Disk Image | Docker Image
 Isolated "enough" to be secure between multiple | N | Y
-Talks to the outside world using | EXPOSE and -p port:port | firewall config to instance tags
 Install of packages is OS-specific like apt-get | Y | Y
+Runs on | Docker process on your desktop or the Cloud Instance | Google "magic" process on the Cloud
+You configure it with | app.yaml + Startup script | Dockerfile w/ commands
+CPU / Memory constraints via | machine type [custom](https://cloud.google.com/custom-machine-types/) | run command flags
+Based on | OS Disk Image | Docker Image
+Talks to the outside world using | EXPOSE and -p port:port | firewall config to instance tags
 
 ... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"? **I don't know!**  If you do, please tell me.
 
