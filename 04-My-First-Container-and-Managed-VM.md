@@ -14,7 +14,7 @@ Runs locally during dev on | Docker Container(s) on your desktop | N/A - maybe m
 Runs globally for prod on |  [container-optimized Google Cloud Instance](https://cloud.google.com/compute/docs/containers/container_vms) or any other cloud | Whatever magic Google uses to run their cloud
 CPU / Memory constraints set by | machine type [custom](https://cloud.google.com/custom-machine-types/) | [run command](https://docs.docker.com/engine/reference/commandline/run/) flags
 Booted from / Based On | OS Disk Image (which you [picked](https://cloud.google.com/compute/docs/operating-systems/#os-compute-support) ) | Docker Image (which something compiled)
-You configure it with | app.yaml + Startup script | Dockerfile w/ commands
+You configure it with | Dockerfile w/ commands | app.yaml + Startup script
 Talks to the outside world using | EXPOSE and -p port:port | firewall config to instance tags
 
 ... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"? **I don't know!**  If you do, please tell me.
