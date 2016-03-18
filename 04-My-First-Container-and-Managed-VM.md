@@ -21,12 +21,14 @@ Talks to the outside world using | EXPOSE and -p port:port | firewall config to 
 
 ## Docker Advantages, Challenges, and Help
 
+### Advantages
+
 * Write once, run anywhere
 * faster to start
 * Can run lots of apps, each with their own dependencies, closer together on the same machine
 
-But then you need to worry about
-
+### Challenges
+But than you need to worry about
 * How do you network the containers together
 * What happens when you need more than one VM (how do you schedule a given container onto a VM)
 * How to restart dead containers
@@ -34,14 +36,14 @@ But then you need to worry about
 * You can't purchase at the "container" level because of security (yet!)
 * and a bunch more
 
+### Help
 Sounds difficult.  What does Google provide to make that easier?
 
 * Container Engine provides a general framework
 * MVMs provides an opinionated framework for **web app containers**
 
 # Make a Docker Container
-
-We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
+Great, so you decided to go the container route, good for you!  We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
 
 
 ## Build Dockerfile locally
