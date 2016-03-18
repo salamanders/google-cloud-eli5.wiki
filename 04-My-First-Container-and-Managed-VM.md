@@ -43,7 +43,7 @@ Sounds difficult.  What does Google provide to make that easier?
 * MVMs provides an opinionated framework for **web app containers**
 
 # Make a Docker Container
-Great, so you decided to go the container route, good for you!  We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
+Great, so you decided to go the container route, [good for you](http://www.google.com/trends/explore?hl=en-US&q=Docker,+Compute+Engine&cmpt=q&tz=Etc/GMT%2B7&tz=Etc/GMT%2B7&content=1)!  We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
 
 
 ## Build Dockerfile locally
