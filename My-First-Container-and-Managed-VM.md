@@ -1,6 +1,3 @@
-
-# Managed Virtual Machines and Containers
-
 Everything we did on the server to update the OS, install packages, and install/run our own binaries, is what Containers were born to do.  The dockerfile is the way of defining your container; you can think of it as the runtime environment _on_ the VM, where your app will be running. each MVM is a real VM you can ssh to, and on that VM is a docker instance running a sub-environment which is determined by your dockerfile. The dockerfile is essentially the setup script for your mini-VM running on the actual VM.
 
 We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
