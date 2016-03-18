@@ -17,9 +17,9 @@ Booted from / Based On | Any [OS Disk Image](https://cloud.google.com/compute/do
 You configure it with | Dockerfile w/ commands | app.yaml + Startup script
 Talks to the outside world using | EXPOSE and -p port:port | firewall config to instance tags
 
-... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"? **I don't know!**
+... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"?
 
-Docker advantages:
+## Docker Advantages, Challenges, and Help
 
 * Write once, run anywhere
 * faster to start
@@ -40,6 +40,7 @@ Sounds difficult.  What does Google provide to make that easier?
 * MVMs provides an opinionated framework for **web app containers**
 
 # Make a Docker Container
+
 We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
 
 
