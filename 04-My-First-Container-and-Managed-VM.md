@@ -19,6 +19,9 @@ Talks to the outside world using | EXPOSE and -p port:port | firewall config to 
 
 ... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"?
 
+![Google Cloud Stack Options](https://docs.google.com/drawings/d/1aimLPbyzLu1aHlvoig64qZm_X7Up03zdryqxKrY7zcw/pub?w=885&amp;h=199)
+[Google Cloud Container Options - Original Doc](https://docs.google.com/drawings/d/1aimLPbyzLu1aHlvoig64qZm_X7Up03zdryqxKrY7zcw/edit)
+
 It turns out that is a nuanced question.  People do run containers locally, or Docker on a Compute Engine instance, or Docker on Google Container Engine (powered by Kubernetes), or their app directly on a Google Compute Engine instance.  
 
 ## Docker Advantages, Challenges, and Help
