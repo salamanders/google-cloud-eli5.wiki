@@ -1,6 +1,6 @@
 Everything we did on the server to update the OS, install packages, and install/run our own binaries, is what Containers were born to do.  The dockerfile is the way of defining your container; you can think of it as the runtime environment _on_ the VM, where your app will be running.  Each MVM is a real VM you can ssh to, and on that VM is a docker instance running a sub-environment which is determined by your dockerfile. The dockerfile is essentially the setup script for your mini-VM running on the actual VM.
 
-# What is the difference between a Docker Container and a Google Compute Instance?
+# Docker Container vs. Google Compute Instance
 
 Feature | Docker Container | Google Cloud Instance
 --- |:---:|:---:
@@ -19,6 +19,8 @@ Talks to the outside world using | EXPOSE and -p port:port | firewall config to 
 
 ... **so what?**  Why not run containers locally, and use the instances when in the cloud?  OR, why not purchase Container space directly in Google Cloud -- why bother having this additional abstraction layer of running containers on top of your Compute Engine Instance, when the Instance itself makes a decent "box"?
 
+It turns out that is a nuanced question.  People do run containers locally, or Docker on a Compute Engine instance, or Docker on Google Container Engine (powered by Kubernetes), or their app directly on a Google Compute Engine instance.  
+
 ## Docker Advantages, Challenges, and Help
 
 ### Advantages
@@ -28,7 +30,7 @@ Talks to the outside world using | EXPOSE and -p port:port | firewall config to 
 * Can run lots of apps, each with their own dependencies, closer together on the same machine
 
 ### Challenges
-But than you need to worry about
+But then you need to worry about
 * How do you network the containers together
 * What happens when you need more than one VM (how do you schedule a given container onto a VM)
 * How to restart dead containers
@@ -36,11 +38,11 @@ But than you need to worry about
 * You can't purchase at the "container" level because of security (yet!)
 * and a bunch more
 
-### Help
+### Help!
 Sounds difficult.  What does Google provide to make that easier?
 
 * Container Engine provides a general framework
-* MVMs provides an opinionated framework for **web app containers**
+* MVMs provides an opinionated framework for **web app containers**. You **can** run arbitrary containers as long as they listen to health checks on 8080, but it was designed to be a sort of App Engine 2.0, so most of the cool features are for web apps.
 
 # Make a Docker Container
 Great, so you decided to go the container route, [good for you](http://www.google.com/trends/explore?hl=en-US&q=Docker,+Compute+Engine&cmpt=q&tz=Etc/GMT%2B7&tz=Etc/GMT%2B7&content=1)!  We take the steps in [vm/install.sh](/benmhill/google-cloud-eli5/blob/master/vm/install.sh) and convert it into a [vm/Dockerfile](/benmhill/google-cloud-eli5/blob/master/vm/Dockerfile)
@@ -57,7 +59,7 @@ docker build --force-rm -t benmhill/scrappy .
 docker images
 ```
 
-IF you mess something up, like if you got `unable to ping registry endpoint https://gcr.io/v0/` you can start wiping images and containers.  And if you want to see what has which IP, try things like
+IF you mess something up, like if you got a horrible mess locally, or `unable to ping registry endpoint https://gcr.io/v0/` you can start wiping images and containers - which is great, much easier than reinstalling your whole local dev OS!
 
 ```bash
 docker ps # gets the container_name
@@ -84,7 +86,7 @@ The "right" way is to follow the http://kubernetes.io/docs/hellonode/ directions
 * a GKE cluster running the last version of Kubernetes
 * know how to use the kubectl command
 
-yikes.  Is there an easier way?  If you know one, I'd love some help here.
+wahhhhh.  _Is there an easier way?  If you know one, I'd love some help here._
 
 ```bash
 gcloud config set app/use_cloud_build true
