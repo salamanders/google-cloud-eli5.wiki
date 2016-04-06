@@ -27,3 +27,5 @@ All results in external IP that we can start throwing URLs at
     http:://(The ephemeral IP address listed along with your instance-1 in the cloud console):8080?url=http://espn.com
 
 ... which is a solid start. _However, 2005 called, it wants its web hosting back._
+
+[[CONTINUE|04-My-First-Container-and-Managed-VM]]
