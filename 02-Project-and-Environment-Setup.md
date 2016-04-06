@@ -33,3 +33,5 @@ git push --all google
 ```
 
 Fantastic!  We have a blank slate.  Don't forget to commit and push whenever it is working.  _I'm too lazy to remember git commands so I create an Eclipse project in that folder and use Eclipse's git integration. You should also add a nice [.gitignore](https://www.gitignore.io/api/osx%2Cwindows%2Clinux%2Csublimetext%2Cintellij%2Ceclipse%2Cnetbeans%2Cappengine%2Csublimetext%2Cjava%2Cpython) to the root folder to keep the junk out._
+
+[[CONTINUE|03-Running-on-Compute-Engine]]
