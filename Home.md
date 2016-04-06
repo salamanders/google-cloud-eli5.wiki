@@ -26,7 +26,7 @@ No problem!  That means we need at the minimum
 1. system store stats back to spreadsheet
 1. system store screenshot somewhere, and save a link to it in the spreadsheet
 
-
+[[CONTINUE|02-Project-and-Environment-Setup]]
 
 
 
