@@ -28,4 +28,4 @@ All results in external IP that we can start throwing URLs at
 
 ... which is a solid start. _However, 2005 called, it wants its web hosting back._
 
-[[CONTINUE|04-My-First-Container-and-Managed-VM]]
+[[CONTINUE|04-My-First-Container]]
